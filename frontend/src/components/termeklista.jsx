@@ -20,14 +20,12 @@ export default function TermekLista() {
   return (
     <div>
       <h1>Terméklista</h1>
-        <ul>
-            {termekek.map((termekek) => (
-                <li key={termekek.id}>
-                    <h2>{termekek.nev}</h2>
-                    <p>Ár: {termekek.ar}</p>
-                    <p>keszlet:{termekek.keszlet}</p>
-                </li>
-            ))}
+      <ul>
+          {termekek.map((termek) => (
+              <li key={termek.id}>
+                  <TermekKartya termek={termek} />
+              </li>
+          ))}
         </ul>
     </div>
   );
