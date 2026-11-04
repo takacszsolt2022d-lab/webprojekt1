@@ -5,6 +5,7 @@ import LoginForm from "./components/LoginForm";
 import Home from "./components/home";
 import Navbar from "./components/navbar";
 import TermekLista from "./components/termeklista";
+import Footer from "./components/footer";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
                 <Route path="/register" element={<RegForm />} />
                 <Route path="/users" element={<UserForm />} />
             </Routes>
+            <Footer />
         </Router>
     );
 }
