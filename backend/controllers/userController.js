@@ -46,6 +46,19 @@ function setSessionCookie(res, sessionId) {
   });
 }
 
+export function requireAuth(req, res, next) {
+  const sessionId = req.cookies?.[sessionCookie];
+  const session = sessions.get(sessionId);
+
+  if (!session || session.expiresAt <= Date.now()) {
+    if (sessionId) sessions.delete(sessionId);
+    return res.status(401).json({ error: 'Not authenticated' });
+  }
+
+  req.user = session.user;
+  next();
+}
+
 const UserController = {
   async getAll(req, res) {
     try {
